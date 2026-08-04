@@ -1,37 +1,41 @@
-export class HiTechnicGyroSensor extends internal.AnalogSensor {
+namespace sensors {
 
-    // https://manualzz.com/doc/11130683/hitechnic-nxt-gyro-sensor-user-manual?utm_source=chatgpt.com&p=3
+    export class HiTechnicGyroSensor extends internal.AnalogSensor {
 
-    constructor(port: number) {
-        super(port);
-    }
+        // https://manualzz.com/doc/11130683/hitechnic-nxt-gyro-sensor-user-manual?utm_source=chatgpt.com&p=3
 
-    _query() {
-        return [0];
-    }
+        constructor(port: number) {
+            super(port);
+        }
 
-    _info() {
-        return [this._query()[0].toString()];
-    }
+        _query() {
+            return [0];
+        }
 
-    _update(prev: number, curr: number) {
-        return this.readValue();
-    }
+        _info() {
+            return [this._query()[0].toString()];
+        }
 
-    _deviceType() {
-        return DAL.DEVICE_TYPE_UNKNOWN;
-    }
+        _update(prev: number, curr: number) {
+            return this.readValue();
+        }
 
-    setMode(m: number) {
-        this._setMode(m);
-    }
+        _deviceType() {
+            return DAL.DEVICE_TYPE_UNKNOWN;
+        }
 
-    /**
-     * Gets the raw value.
-     */
-    //%
-    private readValue() {
-        return this._readPin1();
+        setMode(m: number) {
+            this._setMode(m);
+        }
+
+        /**
+         * Gets the raw value.
+         */
+        //%
+        private readValue() {
+            return this._readPin1();
+        }
+
     }
 
 }
