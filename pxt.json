@@ -1,0 +1,25 @@
+{
+    "name": "ht-gyro-sensor",
+    "description": "HiTechnic Gyro Sensor support - beta",
+    "license": "MIT",
+    "dependencies": {
+        "ev3": "*"
+    },
+    "files": [
+        "htgyro.ts",
+        "README.md"
+    ],
+    "testFiles": [
+        "test.ts"
+    ],
+    "public": true,
+    "targetVersions": {
+        "targetId": "ev3",
+        "target": "1.5.9-53-gfaa2ff5"
+    },
+    "supportedTargets": [
+        "ev3"
+    ],
+    "preferredEditor": "tsprj",
+    "icon": "icon.png"
+}
