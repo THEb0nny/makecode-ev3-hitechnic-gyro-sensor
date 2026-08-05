@@ -21,17 +21,14 @@ namespace sensors {
         }
 
         _deviceType() {
-            return DAL.DEVICE_TYPE_UNKNOWN;
+            return DAL.DEVICE_TYPE_NXT_SOUND; // DAL.DEVICE_TYPE_UNKNOWN
         }
 
         setMode(m: number) {
             this._setMode(m);
         }
-
-        /**
-         * Gets the raw value.
-         */
-        //%
+        
+        // Gets the raw value
         private readValue() {
             return this._readPin1();
         }
