@@ -5,9 +5,12 @@ enum HTGyroSensorMode {
 
 namespace sensors {
 
+    const HTGYRO_SCALE = 3.260;
+
     export class HiTechnicGyroSensor extends internal.AnalogSensor {
 
         // https://manualzz.com/doc/11130683/hitechnic-nxt-gyro-sensor-user-manual?utm_source=chatgpt.com&p=3
+        // https://raw.githubusercontent.com/botbench/robotcdriversuite/refs/heads/master/include/hitechnic-gyro.h
         
         private _mode: HTGyroSensorMode; // Current software sensor mode
         private _offset: number; // The sensor zero offset determined during calibration
@@ -21,7 +24,7 @@ namespace sensors {
         }
 
         _query() {
-            const rate = this.rate();
+            const rate = (this.readRaw() - this._offset) / HTGYRO_SCALE;
             this._angle.integrate(rate);
             switch (this._mode) {
                 case HTGyroSensorMode.Angle:
@@ -33,7 +36,19 @@ namespace sensors {
         }
 
         _info() {
-            return [this._query()[0].toString()];
+            let r = `${this._query()[0]}`;
+            switch (this._mode) {
+                case HTGyroSensorMode.Rate:
+                    r += "r";
+                    break;
+                case HTGyroSensorMode.Angle:
+                    r += "a";
+                    break;
+            }
+            if (this._offset != 0) {
+                r += `-${this._offset | 0}`;
+            }
+            return [r];
         }
 
         _update(prev: number, curr: number) {
@@ -55,7 +70,12 @@ namespace sensors {
         }
 
         calibrate() {
-            this._offset = this.readRaw();
+            let sum = 0;
+            for (let i = 0; i < 50; i++) {
+                sum += this.readRaw();
+                pause(5);
+            }
+            this._offset = sum / 50;
             this._angle.reset();
         }
 
@@ -66,15 +86,29 @@ namespace sensors {
         // Gets the angular rate
         rate() {
             this.setMode(HTGyroSensorMode.Rate);
-            return this.readRaw() - this._offset;
+            this.poke();
+            return this._query()[0];
         }
 
         // Gets the integrated angle
         angle() {
             this.setMode(HTGyroSensorMode.Angle);
-            return this._angle.value;
+            this.poke();
+            return this._query()[0];
         }
 
     }
+
+    //% whenUsed block="1" weight=95 fixedInstance jres=icons.port1
+    export const htGyro1 = new HiTechnicGyroSensor(1);
+
+    //% whenUsed block="2" weight=90 fixedInstance jres=icons.port2
+    export const htGyro2 = new HiTechnicGyroSensor(2);
+
+    //% whenUsed block="3" weight=90 fixedInstance jres=icons.port3
+    export const htGyro3 = new HiTechnicGyroSensor(3);
+
+    //% whenUsed block="4" weight=90 fixedInstance jres=icons.port4
+    export const htGyro4 = new HiTechnicGyroSensor(4);
 
 }
